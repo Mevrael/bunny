@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Validation success and error states</title>
+<form showvalid>
+    <div class="form-group">
+        <input name="name" required value="Example">
+    </div>
+</form>
+<pre id="result">Running</pre>
+<script type="importmap">
+{
+    "imports": {
+        "../src/file/file": "../src/file/file.js",
+        "../src/file/image": "../src/file/image.js",
+        "../src/bunny.ajax": "../src/bunny.ajax.js",
+        "../src/BunnyElement": "../src/BunnyElement.js"
+    }
+}
+</script>
+<script type="module">
+    import {Validation} from '../src/Validation.js';
+
+    const input = document.querySelector('input');
+    const group = input.parentNode;
+    function checkState(valid) {
+        if (group.classList.contains('has-success') !== valid ||
+            group.classList.contains('has-danger') === valid) {
+            throw new Error('Unexpected classes: ' + group.className);
+        }
+    }
+
+    await Validation.checkInput(input);
+    checkState(true);
+    input.value = '';
+    await Validation.checkInput(input).then(() => {
+        throw new Error('An empty required field should fail validation');
+    }, () => checkState(false));
+    input.value = 'Corrected';
+    await Validation.checkInput(input);
+    checkState(true);
+    document.querySelector('#result').textContent = 'Passed';
+</script>

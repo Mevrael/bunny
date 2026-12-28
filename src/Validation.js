@@ -453,6 +453,7 @@ export const ValidationUI = {
      * @param {String} message
      */
     setErrorMessage(inputGroup, message) {
+        inputGroup.classList.remove(this.config.classInputGroupSuccess);
         let errorNode = this.getErrorNode(inputGroup);
         if (errorNode === false) {
             // container for error message doesn't exists, create new
